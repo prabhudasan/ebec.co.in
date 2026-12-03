@@ -82,7 +82,7 @@ test('homepage structure, image-free manufacturing highlights, and 8 capability 
     HOME_MANUFACTURING_CAPABILITIES.map((m) => m.title),
     [
       'Covered Fabrication Workshop',
-      'THORSON 1D Pipe Bending Facility',
+      '1D Pipe Bending Facility',
       'Plate Rolling — Up to 25 mm',
       'ACME Heavy-Duty Lathe Machining',
     ]

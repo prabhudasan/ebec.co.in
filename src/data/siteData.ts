@@ -269,9 +269,9 @@ export const HOME_MANUFACTURING_CAPABILITIES: ManufacturingHighlightItem[] = [
       'Dedicated indoor fabrication workshop housing forming, pipe bending, precision machining, multi-process welding bays, and boiler pressure-part sub-assembly.',
   },
   {
-    id: 'thorson-pipe-bending',
+    id: 'pipe-bending',
     code: '02',
-    title: 'THORSON 1D Pipe Bending Facility',
+    title: '1D Pipe Bending Facility',
     spec: 'Tight-Radius 1D Cold Bending',
     detail:
       'In-house 1D pipe bending station for boiler economizer, evaporator, water wall, and superheater coils as well as pre-fabricated IBR steam spools.',
@@ -329,7 +329,7 @@ export const FACILITY_WORKSHOP_AREAS: FacilityAreaItem[] = [
     footprint: '4,000 sq. ft.',
     role: 'Indoor precision forming, machining, welding & sub-assembly bay',
     details: [
-      'Houses the THORSON 1D pipe bending machine, ACME heavy-duty lathe, pillar & magnetic drilling stations, and pipe cutting/beveling setups',
+      'Houses the 1D pipe bending machine, ACME heavy-duty lathe, pillar & magnetic drilling stations, and pipe cutting/beveling setups',
       'Supports parallel TIG, MIG, and SMAW welding bays and boiler pressure-part coil and header fabrication under covered shelter',
     ],
   },
@@ -430,7 +430,7 @@ export const FACILITY_WELDING_INFRASTRUCTURE = {
 export const FACILITY_MACHINERY_SCHEDULE: MachinerySpecRow[] = [
   {
     code: 'EQ-01',
-    equipment: 'THORSON 1D Pipe Bending Facility',
+    equipment: '1D Pipe Bending Facility',
     specification: 'Tight-radius 1D pipe bending',
     application: 'Economizer, evaporator, superheater coils & IBR steam piping bends',
   },
@@ -1196,11 +1196,11 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
     subtitle:
       'End-to-end engineering, pre-fabrication, 1D pipe bending, machine beveling, multi-process welding, and site erection of IBR steam pipelines up to 125 kg/cm² and Non-IBR plant lines.',
     heroImage: '/assets/aistudio/03_Pipe_Bending_Machine_44480aa3.jpg',
-    heroImageAlt: 'THORSON 1D pipe bending machine inside EBEC Suryapet fabrication bay',
+    heroImageAlt: '1D pipe bending machine inside EBEC Suryapet fabrication bay',
     keyFacts: [
       { label: 'IBR Pressure Limit', value: 'Up to 125 kg/cm²' },
       { label: 'Registration', value: 'Cert. TG/BE-37/2025' },
-      { label: 'In-House Bending', value: 'THORSON 1D Facility' },
+      { label: 'In-House Bending', value: '1D Bending Facility' },
       { label: 'Welding Processes', value: 'TIG · MIG · SMAW' },
     ],
     blocks: [
@@ -1228,7 +1228,7 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
         summary:
           'Pre-fabricated steam spools, stubs, and tight-radius coils produced at our Suryapet works under IBR Manufacturing Registration TG/R-BM-01/2026 to minimize site shutdown duration.',
         specs: [
-          { label: 'Pipe Bending', value: 'THORSON 1D Facility' },
+          { label: 'Pipe Bending', value: '1D Bending Facility' },
           { label: 'Edge Preparation', value: 'Machine Pipe Beveling' },
           { label: 'Welding Bays', value: 'TIG · MIG · SMAW' },
           { label: 'Quality Assurance', value: 'NDT & Witness Prep' },

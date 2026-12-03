@@ -117,7 +117,7 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     parent: '/',
     title: 'Manufacturing Facility — Suryapet Works | Efficient Boiler & Energy Consultants',
     description:
-      'Explore our 1-acre manufacturing facility in Suryapet, Telangana featuring 4,000 sq. ft. covered workshop, 15,000 sq. ft. outdoor yard, THORSON pipe bender, 25 mm plate rolling, ACME lathe, and magnetic drilling.',
+      'Explore our 1-acre manufacturing facility in Suryapet, Telangana featuring 4,000 sq. ft. covered workshop, 15,000 sq. ft. outdoor yard, 1D pipe bending facility, 25 mm plate rolling, ACME lathe, and magnetic drilling.',
   },
   '/process': {
     path: '/process',
