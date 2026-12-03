@@ -69,7 +69,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
       <div className="max-w-[1200px] mx-auto pointer-events-auto relative">
         {/* Floating Liquid Glass Header Capsule */}
         <div
-          className={`rounded-2xl px-4 sm:px-6 h-14 sm:h-[60px] flex items-center justify-between gap-6 sm:gap-8 transition-all duration-300 ${
+          className={`rounded-2xl px-3.5 sm:px-6 h-14 sm:h-[60px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-6 transition-all duration-300 ${
             isDarkHeroTop
               ? 'glass-nav-dark text-white'
               : 'glass-nav-light text-brand-navy'
@@ -82,10 +82,10 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               e.preventDefault();
               handleNavClick('/');
             }}
-            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-lg"
+            className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-lg"
           >
             <BrandMark className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
-            <span className="font-display font-semibold text-[15px] tracking-tight">
+            <span className="font-display font-semibold text-[11px] sm:text-[13px] xl:text-[14px] tracking-tight truncate">
               {EBEC_COMPANY.shortName}
             </span>
           </a>
@@ -93,7 +93,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           {/* Zone 2: Concise single-line navigation links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] font-medium"
+            className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] font-medium shrink-0"
           >
             <div ref={dropdownRef} className="relative">
               <button

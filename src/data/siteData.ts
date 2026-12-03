@@ -99,7 +99,7 @@ export interface CapabilityPageData {
 
 export const EBEC_COMPANY = {
   name: 'Efficient Boiler & Energy Consultants',
-  shortName: 'Efficient Boiler & Energy',
+  shortName: 'EFFICIENT BOILER & ENERGY CONSULTANTS',
   acronym: 'EBEC',
   positioning:
     'Industrial EPC · Boiler Engineering · Manufacturing · Material Handling · Pollution Control',
