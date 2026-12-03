@@ -1,0 +1,8 @@
+{
+  "name": "Remix Efficient Boiler \u0026 Energy Consultants",
+  "description": "Class-I Boiler Contractor and licensed Boiler \u0026 Component Manufacturer specializing in IBR/Non-IBR piping, BOP fabrication, erection, commissioning, and 1 MW to 60 MW power plant shutdown services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
