@@ -195,8 +195,8 @@ export const HOME_CAPABILITY_CARDS: HomeCapabilityCard[] = [
     id: 'boilers',
     title: 'Industrial Boilers & Power Systems',
     description: 'IBR & ASME process boilers (1–30 TPH), utility power boilers up to 200 TPH, and thermic fluid heaters.',
-    image: '/assets/products/boiler-piping-system.jpg',
-    imageAlt: 'Industrial steam boiler drum and high-pressure insulated IBR piping network',
+    image: '/assets/products/industrial-boiler-power.jpg',
+    imageAlt: 'Modern industrial steam boiler plant and utility power generation house under daylight sky',
     route: '/capabilities/boilers',
   },
   {
@@ -204,32 +204,32 @@ export const HOME_CAPABILITY_CARDS: HomeCapabilityCard[] = [
     title: 'Boiler Erection, Commissioning & Shutdowns',
     description:
       'Class-I boiler erection, commissioning, overhauls, and planned shutdown execution across 1 MW to 60 MW plants.',
-    image: '/assets/products/power-boiler-house.jpg',
-    imageAlt: 'Industrial power plant boiler structure and steel framework during operation',
+    image: '/assets/products/boiler-erection-shutdown.jpg',
+    imageAlt: 'Heavy crane lifting steel pressure parts during industrial boiler erection and shutdown execution',
     route: '/capabilities/erection-shutdowns',
   },
   {
     id: 'esp-apc',
     title: 'ESP & Pollution Control Systems',
     description: 'Electrostatic precipitators, internals, multi-dust cyclones, wet scrubbers, and balanced ID fans.',
-    image: '/assets/products/esp-plant-installation.jpg',
-    imageAlt: 'Electrostatic precipitator, bag filter housing and exhaust stack installation',
+    image: '/assets/products/esp-pollution-control.jpg',
+    imageAlt: 'Industrial electrostatic precipitator casing, flue gas ducting, and exhaust stack installation',
     route: '/capabilities/esp-pollution-control',
   },
   {
     id: 'bag-filters',
     title: 'Bag Filter Systems',
     description: 'Pulse-jet baghouses, silo vent filters, high-temperature filter bags, cages, venturis, and pulse timers.',
-    image: '/assets/products/bag-filter-system.jpg',
-    imageAlt: 'Industrial pulse-jet bag filter and dust extraction ducting system',
+    image: '/assets/products/bag-filter-house.jpg',
+    imageAlt: 'Industrial pulse-jet bag filter house with hoppers, access platforms, and dust extraction ducting',
     route: '/capabilities/bag-filters',
   },
   {
     id: 'fuel-handling',
     title: 'Fuel Handling Systems',
     description: 'Belt conveyors up to 200 TPH, spreaders, crushers, vibrating screens, bucket elevators, and silos.',
-    image: '/assets/products/fuel-handling-tower.jpg',
-    imageAlt: 'Coal and biomass fuel handling conveyor gallery and transfer tower',
+    image: '/assets/products/fuel-handling-system.jpg',
+    imageAlt: 'Enclosed inclined fuel handling belt conveyor galleries, steel transfer tower, and storage silos',
     route: '/capabilities/fuel-handling',
   },
   {
@@ -264,9 +264,9 @@ export const HOME_MANUFACTURING_CAPABILITIES: ManufacturingHighlightItem[] = [
     id: 'covered-workshop',
     code: '01',
     title: 'Covered Fabrication Workshop',
-    spec: '4,000 sq. ft. Enclosed Bay',
+    spec: 'Enclosed Precision Bay',
     detail:
-      'Dedicated indoor fabrication workshop housing forming, pipe bending, precision machining, multi-process welding bays, and boiler pressure-part sub-assembly.',
+      'All-weather indoor bay housing forming, bending, precision machining, multi-process welding stations, and pressure-part sub-assembly.',
   },
   {
     id: 'pipe-bending',
@@ -297,27 +297,27 @@ export const HOME_MANUFACTURING_CAPABILITIES: ManufacturingHighlightItem[] = [
 export const WHY_EBEC_PILLARS = [
   {
     index: '01',
-    title: 'Proven Engineering Expertise',
+    title: 'Shutdown & Outage Readiness',
     summary:
-      '7+ years of operations backed by 18+ years of specialist boiler and power plant leadership delivering turnkey erection, overhauls, and shutdown execution from 1 MW to 60 MW.',
+      'Specialist erection and overhaul crews mobilised for time-critical boiler turnarounds, pressure-part replacements, and rapid plant recommissioning.',
   },
   {
     index: '02',
-    title: 'Verified IBR Compliance',
+    title: 'Statutory Inspection Discipline',
     summary:
-      'Recognised by the Directorate of Boilers, Government of Telangana as both Class-I Boiler Erector/Repairer (up to 125 kg/cm²) and Registered Boiler Manufacturer.',
+      'Documentation, Material Test Certificates, and stage-wise inspections managed end-to-end with the Directorate of Boilers under active ISO 9001:2015 processes.',
   },
   {
     index: '03',
-    title: 'In-House Manufacturing Works',
+    title: 'Direct Shop-to-Site Control',
     summary:
-      'Dedicated 1-acre Suryapet facility combining a 4,000 sq. ft. covered workshop, 15,000 sq. ft. outdoor yard, 1D pipe bending, 25 mm plate rolling, and 100 mm drilling.',
+      'Pre-fabricating coils, spools, headers, and structural modules in-house reduces third-party delays and cuts on-site hot-work hours during outages.',
   },
   {
     index: '04',
-    title: 'Single-Point EPC Execution',
+    title: 'Single-Point EPC Accountability',
     summary:
-      'Coordinated delivery from design, fabrication, and statutory stage inspection through site erection, commissioning, PLC/SCADA integration, and OEM spares.',
+      'One coordinated engineering team from design review and procurement through site erection, PLC/SCADA integration, and ongoing OEM spares support.',
   },
 ] as const;
 
@@ -783,8 +783,8 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
     title: 'Industrial Boilers & Power Systems',
     subtitle:
       'IBR and ASME industrial process boilers, EFFI HUSK biomass units, high-pressure power boilers up to 200 TPH, thermic fluid heaters, and condensate recovery systems.',
-    heroImage: '/assets/products/boiler-piping-system.jpg',
-    heroImageAlt: 'Industrial steam boiler drum and high-pressure insulated IBR piping network',
+    heroImage: '/assets/products/industrial-boiler-power.jpg',
+    heroImageAlt: 'Modern industrial steam boiler plant and utility power generation house under daylight sky',
     keyFacts: [
       { label: 'Process Boilers', value: '1 – 30 TPH' },
       { label: 'Utility Power Boilers', value: 'Up to 200 TPH' },
@@ -871,8 +871,8 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
     title: 'Boiler Erection, Commissioning & Shutdown Services',
     subtitle:
       'Turnkey mechanical erection, commissioning, planned overhauls, emergency outage recovery, and preventive AMC backed by Telangana IBR Class-I Licence TG/BE-37/2025.',
-    heroImage: '/assets/products/power-boiler-house.jpg',
-    heroImageAlt: 'Thermal power plant boiler installation and structural steel house',
+    heroImage: '/assets/products/boiler-erection-shutdown.jpg',
+    heroImageAlt: 'Heavy crane lifting steel pressure parts during industrial boiler erection and shutdown execution',
     keyFacts: [
       { label: 'Execution Scope', value: 'Turnkey & Outages' },
       { label: 'Plant Capacity Range', value: '1 MW – 60 MW' },
@@ -923,8 +923,8 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
     title: 'ESP & Pollution Control Systems',
     subtitle:
       'Electrostatic precipitator engineering, rehabilitation, internal components, multi-dust cyclones, wet scrubbers, and induced draft fans built to IS, ASME, and ACGIH standards.',
-    heroImage: '/assets/products/esp-plant-installation.jpg',
-    heroImageAlt: 'Industrial electrostatic precipitator, bag filter housing and exhaust stack installation',
+    heroImage: '/assets/products/esp-pollution-control.jpg',
+    heroImageAlt: 'Industrial electrostatic precipitator casing, flue gas ducting, and exhaust stack installation',
     sustainabilityAccent: true,
     keyFacts: [
       { label: 'Core Systems', value: 'ESP · MDC · Scrubbers' },
@@ -984,8 +984,8 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
     title: 'Bag Filter Systems',
     subtitle:
       'Pulse-jet bag filter housings, silo vent filters, replacement filter media, cages with venturis, and automated pulse-cleaning instrumentation.',
-    heroImage: '/assets/products/bag-filter-system.jpg',
-    heroImageAlt: 'Industrial pulse-jet bag filter and dust extraction ducting system',
+    heroImage: '/assets/products/bag-filter-house.jpg',
+    heroImageAlt: 'Industrial pulse-jet bag filter house with hoppers, access platforms, and dust extraction ducting',
     sustainabilityAccent: true,
     keyFacts: [
       { label: 'Filtration Type', value: 'Pulse-Jet Baghouses' },
@@ -1119,8 +1119,8 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
     title: 'Fuel Handling Systems',
     subtitle:
       'Engineered coal, biomass, and bagasse conveying, crushing, screening, storage, and boiler feeding systems designed to CEMA, ISO, and IS standards.',
-    heroImage: '/assets/products/fuel-handling-tower.jpg',
-    heroImageAlt: 'Industrial coal and biomass fuel handling conveyor gallery and transfer tower',
+    heroImage: '/assets/products/fuel-handling-system.jpg',
+    heroImageAlt: 'Enclosed inclined fuel handling belt conveyor galleries, steel transfer tower, and storage silos',
     keyFacts: [
       { label: 'Belt Capacity', value: 'Up to 200 TPH' },
       { label: 'Belt Widths', value: '400 – 2,000 mm' },
@@ -1195,8 +1195,8 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
     title: 'IBR & Non-IBR Piping',
     subtitle:
       'End-to-end engineering, pre-fabrication, 1D pipe bending, machine beveling, multi-process welding, and site erection of IBR steam pipelines up to 125 kg/cm² and Non-IBR plant lines.',
-    heroImage: '/assets/aistudio/03_Pipe_Bending_Machine_44480aa3.jpg',
-    heroImageAlt: '1D pipe bending machine inside EBEC Suryapet fabrication bay',
+    heroImage: '/assets/products/ibr-steam-piping.jpg',
+    heroImageAlt: 'Insulated high-pressure IBR steam pipelines, flanged isolation valves and headers',
     keyFacts: [
       { label: 'IBR Pressure Limit', value: 'Up to 125 kg/cm²' },
       { label: 'Registration', value: 'Cert. TG/BE-37/2025' },
@@ -1261,8 +1261,8 @@ export const CAPABILITY_PAGES: Record<CapabilitySlug, CapabilityPageData> = {
     title: 'Industrial Fabrication & EPC',
     subtitle:
       'Heavy structural steelwork, Balance of Plant (BOP) tanks and vessels, process equipment, and integrated Electrical, Instrumentation, PLC & SCADA systems.',
-    heroImage: '/assets/workshop/plate-rolling-machine.jpg',
-    heroImageAlt: 'Pit-mounted heavy plate rolling machine and EOT gantry at EBEC Suryapet',
+    heroImage: '/assets/products/industrial-fabrication-epc.jpg',
+    heroImageAlt: 'Heavy fabricated steel pressure vessels, tanks and structural Balance of Plant modules',
     keyFacts: [
       { label: 'Fabrication Works', value: '1 Acre · Suryapet' },
       { label: 'Plate Rolling', value: 'Up to 25 mm' },

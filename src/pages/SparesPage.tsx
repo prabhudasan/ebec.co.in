@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Download, ExternalLink, Search, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import {
   BROCHURE_LIBRARY,
   OEM_COMPATIBLE_MAKES,
@@ -8,7 +9,7 @@ import {
 } from '../data/siteData';
 import { filterSparesCatalog, type SpareCategory } from '../utils/enquiry';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { Reveal } from '../components/MotionPrimitives';
+import { Reveal, SPRING_TAB } from '../components/MotionPrimitives';
 import type { RoutePath } from '../utils/router';
 
 interface SparesPageProps {
@@ -175,15 +176,23 @@ export function SparesPage({ onNavigate, onStartEnquiry }: SparesPageProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveCategory(cat)}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all whitespace-nowrap ${
+                    className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap ${
                       active
-                        ? 'glass-btn-primary text-white font-semibold'
+                        ? 'text-white font-semibold'
                         : 'bg-white/85 border border-brand-border text-brand-slate hover:border-brand-blue hover:text-brand-navy'
                     }`}
                   >
-                    <span>{cat}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="spares-category-tab"
+                        transition={SPRING_TAB}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-xl glass-btn-primary"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
                     <span
-                      className={`font-mono text-[11px] tabular-nums ${
+                      className={`relative z-10 font-mono text-[11px] tabular-nums ${
                         active ? 'text-white/85' : 'text-brand-slate/80'
                       }`}
                     >

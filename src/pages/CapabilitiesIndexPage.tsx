@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { ArrowRight, Download, ExternalLink, FileText } from 'lucide-react';
+import { motion } from 'motion/react';
 import { BROCHURE_LIBRARY, CAPABILITY_PAGES, CAPABILITY_SLUGS } from '../data/siteData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { Reveal } from '../components/MotionPrimitives';
+import { Reveal, SPRING_TAB } from '../components/MotionPrimitives';
 import type { CapabilitySlug, RoutePath } from '../utils/router';
 
 interface CapabilitiesIndexPageProps {
@@ -72,13 +73,21 @@ export function CapabilitiesIndexPage({
                   key={group}
                   type="button"
                   onClick={() => setActiveGroup(group)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-all whitespace-nowrap ${
+                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap ${
                     selected
-                      ? 'glass-btn-primary text-white font-semibold'
+                      ? 'text-white font-semibold'
                       : 'bg-white/85 border border-brand-border text-brand-slate hover:border-brand-blue hover:text-brand-navy'
                   }`}
                 >
-                  {group}
+                  {selected && (
+                    <motion.span
+                      layoutId="capabilities-group-tab"
+                      transition={SPRING_TAB}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-xl glass-btn-primary"
+                    />
+                  )}
+                  <span className="relative z-10">{group}</span>
                 </button>
               );
             })}

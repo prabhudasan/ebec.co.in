@@ -3,7 +3,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { SiteFooter } from './components/SiteFooter';
 import { CertificateModal } from './components/CertificateModal';
-import { APPLE_EASE } from './components/MotionPrimitives';
+import { APPLE_EASE, ScrollProgressBar } from './components/MotionPrimitives';
 import { HomePage } from './pages/HomePage';
 import { CapabilitiesIndexPage } from './pages/CapabilitiesIndexPage';
 import { CapabilityDetailPage } from './pages/CapabilityDetailPage';
@@ -166,16 +166,17 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-brand-white text-brand-navy">
+        <ScrollProgressBar />
         <Navbar currentRoute={currentRoute} onNavigate={navigate} />
 
         <main className="flex-1">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentRoute}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2, ease: APPLE_EASE }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: APPLE_EASE }}
             >
               {renderPage()}
             </motion.div>

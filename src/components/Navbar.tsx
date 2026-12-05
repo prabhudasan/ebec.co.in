@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { CAPABILITY_PAGES, CAPABILITY_SLUGS, EBEC_COMPANY } from '../data/siteData';
-import { APPLE_EASE } from './MotionPrimitives';
+import { APPLE_EASE, SPRING_TAB } from './MotionPrimitives';
 import { isCapabilityRoute, type RoutePath } from '../utils/router';
 
 interface NavbarProps {
@@ -118,7 +118,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                   }`}
                 />
                 {capabilitiesActive && (
-                  <span
+                  <motion.span
+                    layoutId="navbar-active-underline"
+                    transition={SPRING_TAB}
                     aria-hidden="true"
                     className="absolute bottom-0 inset-x-0 h-[2px] rounded-full bg-brand-orange"
                   />
@@ -265,7 +267,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 >
                   {item.label}
                   {active && (
-                    <span
+                    <motion.span
+                      layoutId="navbar-active-underline"
+                      transition={SPRING_TAB}
                       aria-hidden="true"
                       className="absolute bottom-0 inset-x-0 h-[2px] rounded-full bg-brand-orange"
                     />

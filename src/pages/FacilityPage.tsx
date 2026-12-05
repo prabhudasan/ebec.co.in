@@ -7,6 +7,7 @@ import {
   FACILITY_WORKSHOP_AREAS,
 } from '../data/siteData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { Reveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import type { RoutePath } from '../utils/router';
 
 interface FacilityPageProps {
@@ -124,44 +125,43 @@ export function FacilityPage({ onNavigate, onStartEnquiry }: FacilityPageProps) 
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <StaggerGrid className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6" stagger={0.05}>
             {FACILITY_WORKSHOP_AREAS.map((area) => (
-              <article
-                key={area.code}
-                className="glass-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-mono font-semibold text-brand-orange tabular-nums">
-                      {area.code}
-                    </span>
-                    <span aria-hidden="true" className="text-brand-slate/50">
-                      ·
-                    </span>
-                    <span className="font-mono font-medium text-brand-blue-hover tabular-nums">
-                      {area.footprint}
-                    </span>
-                  </div>
-                  <h3 className="mt-2.5 font-display font-semibold text-xl sm:text-2xl text-brand-navy leading-snug">
-                    {area.name}
-                  </h3>
-                  <p className="mt-1.5 text-sm font-medium text-brand-navy/85">{area.role}</p>
+              <StaggerItem key={area.code} className="h-full">
+                <article className="glass-panel h-full rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue/50">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="font-mono font-semibold text-brand-orange tabular-nums">
+                        {area.code}
+                      </span>
+                      <span aria-hidden="true" className="text-brand-slate/50">
+                        ·
+                      </span>
+                      <span className="font-mono font-medium text-brand-blue-hover tabular-nums">
+                        {area.footprint}
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 font-display font-semibold text-xl sm:text-2xl text-brand-navy leading-snug">
+                      {area.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm font-medium text-brand-navy/85">{area.role}</p>
 
-                  <ul className="mt-5 pt-4 border-t border-brand-border/70 space-y-2.5 text-sm text-brand-slate leading-relaxed">
-                    {area.details.map((detail) => (
-                      <li key={detail} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0 mt-2"
-                        />
-                        <span>{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+                    <ul className="mt-5 pt-4 border-t border-brand-border/70 space-y-2.5 text-sm text-brand-slate leading-relaxed">
+                      {area.details.map((detail) => (
+                        <li key={detail} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0 mt-2"
+                          />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -234,38 +234,37 @@ export function FacilityPage({ onNavigate, onStartEnquiry }: FacilityPageProps) 
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <StaggerGrid className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6" stagger={0.05}>
             {FACILITY_ACTIVITIES.map((group) => (
-              <article
-                key={group.code}
-                className="glass-panel rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <p className="font-mono text-xs font-semibold text-brand-orange tabular-nums">
-                    {group.code}
-                  </p>
-                  <h3 className="mt-2 font-display font-semibold text-xl text-brand-navy leading-snug">
-                    {group.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-brand-slate leading-relaxed">
-                    {group.summary}
-                  </p>
+              <StaggerItem key={group.code} className="h-full">
+                <article className="glass-panel h-full rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue/50">
+                  <div>
+                    <p className="font-mono text-xs font-semibold text-brand-orange tabular-nums">
+                      {group.code}
+                    </p>
+                    <h3 className="mt-2 font-display font-semibold text-xl text-brand-navy leading-snug">
+                      {group.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-brand-slate leading-relaxed">
+                      {group.summary}
+                    </p>
 
-                  <ul className="mt-5 pt-4 border-t border-brand-border/70 space-y-2.5 text-xs sm:text-[13px] text-brand-slate leading-relaxed">
-                    {group.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0 mt-1.5"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+                    <ul className="mt-5 pt-4 border-t border-brand-border/70 space-y-2.5 text-xs sm:text-[13px] text-brand-slate leading-relaxed">
+                      {group.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0 mt-1.5"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -282,7 +281,7 @@ export function FacilityPage({ onNavigate, onStartEnquiry }: FacilityPageProps) 
                   </p>
                 </div>
                 <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl tracking-tight text-brand-navy leading-[1.1] text-balance">
-                  Qualified welding bays, edge preparation, and stage inspection.
+                  Multi-process welding bays, edge preparation, and stage inspection.
                 </h2>
               </div>
 
@@ -357,8 +356,8 @@ export function FacilityPage({ onNavigate, onStartEnquiry }: FacilityPageProps) 
       {/* 6. FACILITY LOCATION & VENDOR AUDIT CTA */}
       <section className="ambient-light-mesh py-20">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div className="glass-panel rounded-2xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-4">
+          <Reveal className="glass-panel rounded-2xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-3">
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue-hover">
                 <MapPin className="w-4 h-4 text-brand-orange shrink-0" />
                 <span>{EBEC_COMPANY.workshopAddress.label}</span>
@@ -367,10 +366,8 @@ export function FacilityPage({ onNavigate, onStartEnquiry }: FacilityPageProps) 
                 Schedule a facility visit or vendor qualification audit.
               </h2>
               <p className="text-sm sm:text-base text-brand-slate leading-relaxed">
-                {EBEC_COMPANY.workshopAddress.lines.join(' ')} · GSTIN{' '}
-                <span className="font-mono font-medium text-brand-navy tabular-nums">
-                  {EBEC_COMPANY.gstin}
-                </span>
+                Janagam X Road, Pillala Marri Village, Suryapet — open for client inspections,
+                pre-dispatch checks, and statutory stage witnesses.
               </p>
             </div>
 
@@ -392,7 +389,7 @@ export function FacilityPage({ onNavigate, onStartEnquiry }: FacilityPageProps) 
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
