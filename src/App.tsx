@@ -68,13 +68,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const rawCleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
     const normalized = normalizeRoute(window.location.pathname);
 
-    if (rawCleanPath === '/about') {
-      window.history.replaceState({ route: '/' }, '', '/#company-profile');
-      scrollToHash('company-profile');
-    } else if (normalized !== window.location.pathname) {
+    if (normalized !== window.location.pathname) {
       window.history.replaceState({ route: normalized }, '', `${normalized}${window.location.hash}`);
     }
 
@@ -83,11 +79,8 @@ export default function App() {
     }
 
     const onPopState = () => {
-      const nextRaw = window.location.pathname.replace(/\/+$/, '') || '/';
       setCurrentRoute(normalizeRoute(window.location.pathname));
-      if (nextRaw === '/about') {
-        scrollToHash('company-profile');
-      } else if (window.location.hash) {
+      if (window.location.hash) {
         scrollToHash(window.location.hash);
       } else {
         window.scrollTo({ top: 0, behavior: 'auto' });

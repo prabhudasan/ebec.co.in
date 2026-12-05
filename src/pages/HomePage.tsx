@@ -2,21 +2,13 @@ import { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Phone,
 } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import {
-  EBEC_COMPANY,
   HOME_CAPABILITY_CARDS,
   HOME_MANUFACTURING_CAPABILITIES,
-  INDUSTRIES_SERVED,
   PROCESS_STAGES,
-  WHY_EBEC_PILLARS,
 } from '../data/siteData';
 import {
   APPLE_EASE,
@@ -25,7 +17,6 @@ import {
   StaggerGrid,
   StaggerItem,
 } from '../components/MotionPrimitives';
-import { buildWhatsAppHref } from '../utils/enquiry';
 import type { RoutePath } from '../utils/router';
 
 interface HomePageProps {
@@ -51,9 +42,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
   };
 
   const activeStage = PROCESS_STAGES[activeStageIdx];
-  const quickWhatsAppHref = buildWhatsAppHref(
-    'Hello Efficient Boiler & Energy Consultants team, I would like to discuss a project requirement.'
-  );
 
   return (
     <div>
@@ -125,10 +113,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </a>
 
               <a
-                href="#home-contact"
+                href="/contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById('home-contact')?.scrollIntoView({ behavior: 'smooth' });
+                  onNavigate('/contact');
                 }}
                 className="glass-btn-secondary inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-brand-navy text-sm font-semibold transition-all duration-200 whitespace-nowrap active:scale-[0.99]"
               >
@@ -184,151 +172,189 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 2. COMPANY PROFILE & INDUSTRIES SERVED — CONSOLIDATED EDITORIAL SPLIT */}
+      {/* 2. CORE CAPABILITIES — COMPACT CATALOGUE ACROSS ALL 8 SERVICE AREAS */}
       <section
-        id="company-profile"
-        className="ambient-white-mesh engineering-grid-light py-20 lg:py-28 border-b border-brand-border scroll-mt-20"
+        id="core-capabilities"
+        className="bg-brand-white py-20 lg:py-24 border-b border-brand-border scroll-mt-20"
       >
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-            <Reveal className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl">
               <div className="flex items-center gap-2.5">
                 <span className="w-6 h-0.5 bg-brand-orange shrink-0" aria-hidden="true" />
                 <p className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                  Company Profile
+                  Core Capabilities · Eight Service Areas
                 </p>
               </div>
-              <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-brand-navy leading-[1.08] text-balance">
-                Integrated boiler engineering, manufacturing, and EPC execution.
+              <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl tracking-tight text-brand-navy leading-[1.08] text-balance">
+                Engineering disciplines across the thermal and process plant lifecycle.
               </h2>
-              <p className="text-base text-brand-slate leading-relaxed">
-                Efficient Boiler &amp; Energy Consultants (EBEC) serves process industries and
-                captive thermal power plants across India—unifying in-house pressure-part
-                fabrication, Balance of Plant engineering, site erection, commissioning, and
-                lifecycle spares under one accountable engineering partner.
+              <p className="mt-3 text-sm sm:text-base text-brand-slate leading-relaxed">
+                Select any service area below to inspect detailed technical specifications and
+                product catalogues.
               </p>
+            </div>
 
-              {/* Verified Experience & Scope Summary */}
-              <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="glass-panel-subtle rounded-xl p-3.5">
-                  <p className="font-mono text-lg sm:text-xl font-semibold text-brand-navy tabular-nums">
-                    7+ Years
-                  </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs text-brand-slate leading-snug">
-                    Company Operations
-                  </p>
-                </div>
-                <div className="glass-panel-subtle rounded-xl p-3.5">
-                  <p className="font-mono text-lg sm:text-xl font-semibold text-brand-navy tabular-nums">
-                    18+ Years
-                  </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs text-brand-slate leading-snug">
-                    Leadership Experience
-                  </p>
-                </div>
-                <div className="glass-panel-subtle rounded-xl p-3.5">
-                  <p className="font-mono text-lg sm:text-xl font-semibold text-brand-navy tabular-nums">
-                    1–60 MW
-                  </p>
-                  <p className="mt-0.5 text-[11px] sm:text-xs text-brand-slate leading-snug">
-                    Boiler &amp; EPC Scope
-                  </p>
-                </div>
-              </div>
+            <a
+              href="/capabilities"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/capabilities');
+              }}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue-hover hover:text-brand-orange-hover transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>All 8 Capabilities &amp; Brochures</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </Reveal>
 
-              <div className="pt-1 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold">
+          <StaggerGrid className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {HOME_CAPABILITY_CARDS.map((card, idx) => (
+              <StaggerItem key={card.id} className="h-full">
                 <a
-                  href="/credentials"
+                  href={card.route}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/credentials');
+                    onNavigate(card.route);
                   }}
-                  className="inline-flex items-center gap-1.5 text-brand-blue-hover hover:text-brand-orange-hover transition-colors"
+                  className="glass-panel group flex flex-col h-full rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/60"
                 >
-                  <span>View Credentials</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href="/process"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/process');
-                  }}
-                  className="inline-flex items-center gap-1.5 text-brand-navy hover:text-brand-blue-hover transition-colors"
-                >
-                  <span>See Execution Process</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.06} className="lg:col-span-7 space-y-5">
-              {/* Consolidated Engineering Differentiators */}
-              <div className="glass-panel rounded-2xl p-6 sm:p-7">
-                <div className="pb-4 border-b border-brand-border/70">
-                  <h3 className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                    How We Deliver Across Every Mandate
-                  </h3>
-                </div>
-
-                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {WHY_EBEC_PILLARS.map((pillar) => (
-                    <div key={pillar.index} className="space-y-1.5">
-                      <p className="font-mono text-[11px] font-semibold text-brand-orange tabular-nums">
-                        {pillar.index}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-navy-deep">
+                    <img
+                      src={card.image}
+                      alt={card.imageAlt}
+                      loading={idx < 4 ? 'eager' : 'lazy'}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-300 ease-out"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent"
+                    />
+                  </div>
+                  <div className="p-5 flex flex-col flex-1 justify-between">
+                    <div>
+                      <p className="font-mono text-[11px] font-semibold text-brand-blue-hover tabular-nums">
+                        {String(idx + 1).padStart(2, '0')}
                       </p>
-                      <h4 className="font-display font-semibold text-base text-brand-navy leading-snug">
-                        {pillar.title}
-                      </h4>
-                      <p className="text-xs sm:text-[13px] text-brand-slate leading-relaxed">
-                        {pillar.summary}
+                      <h3 className="mt-1 font-display font-semibold text-base text-brand-navy leading-snug group-hover:text-brand-blue-hover transition-colors">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-xs sm:text-[13px] text-brand-slate leading-relaxed line-clamp-2">
+                        {card.description}
                       </p>
                     </div>
-                  ))}
-                </div>
-              </div>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue-hover group-hover:text-brand-orange-hover transition-colors">
+                      <span>Explore Scope</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
+                </a>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
+      </section>
 
-              {/* Industries Served */}
-              <div className="glass-panel rounded-2xl p-6 sm:p-7">
-                <div className="flex items-center justify-between gap-4 mb-4">
-                  <h3 className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                    Industries Served
-                  </h3>
-                  <span className="text-xs text-brand-slate">
-                    Continuous Process &amp; Captive Power
-                  </span>
-                </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-2.5 text-xs sm:text-[13px] text-brand-navy/90">
-                  {INDUSTRIES_SERVED.map((sector) => (
-                    <li key={sector} className="flex items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0"
-                      />
-                      <span>{sector}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Applicable Design Codes Strip */}
-              <div className="glass-panel-subtle rounded-2xl px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-xs font-medium text-brand-slate shrink-0">
-                  Design &amp; Code Compliance
-                </span>
-                <p className="font-mono text-xs font-medium text-brand-navy">
-                  {EBEC_COMPANY.standards.join(' · ')}
+      {/* 3. MANUFACTURING INFRASTRUCTURE — TYPOGRAPHIC & SPECIFICATION PRESENTATION (ZERO IMAGES) */}
+      <section className="ambient-light-mesh py-20 lg:py-24 border-b border-brand-border">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-2.5">
+                <span className="w-6 h-0.5 bg-brand-orange shrink-0" aria-hidden="true" />
+                <p className="text-xs font-semibold text-brand-blue-hover tracking-wide">
+                  Suryapet Works · Registered IBR Manufacturing
                 </p>
               </div>
-            </Reveal>
+              <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl lg:text-[44px] tracking-tight text-brand-navy leading-[1.08] text-balance">
+                Manufacturing Infrastructure
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-brand-slate leading-relaxed max-w-2xl">
+                An integrated 1-acre engineering and fabrication works at Suryapet, Telangana—uniting
+                enclosed pressure-part fabrication, forming and machining stations, TIG/MIG/SMAW
+                welding bays, and heavy outdoor yard staging.
+              </p>
+            </div>
+
+            {/* Verified Workshop & Outdoor Yard Footprint Highlights */}
+            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+              <div className="glass-panel rounded-2xl p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-0.5">
+                <p className="font-mono text-2xl sm:text-[28px] font-semibold text-brand-navy tabular-nums">
+                  4,000 sq. ft.
+                </p>
+                <p className="mt-1.5 text-xs sm:text-sm font-medium text-brand-blue-hover">
+                  Covered Fabrication Workshop
+                </p>
+                <p className="mt-1 text-xs text-brand-slate leading-relaxed">
+                  Indoor bending, lathe machining, drilling &amp; welding bays.
+                </p>
+              </div>
+              <div className="glass-panel rounded-2xl p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-0.5">
+                <p className="font-mono text-2xl sm:text-[28px] font-semibold text-brand-navy tabular-nums">
+                  15,000 sq. ft.
+                </p>
+                <p className="mt-1.5 text-xs sm:text-sm font-medium text-brand-blue-hover">
+                  Outdoor Fabrication Yard
+                </p>
+                <p className="mt-1 text-xs text-brand-slate leading-relaxed">
+                  25 mm plate rolling pit, EOT gantry &amp; BOP structural staging.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 4 Core In-House Capabilities (Text & Specifications Only) */}
+          <StaggerGrid className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5" stagger={0.05}>
+            {HOME_MANUFACTURING_CAPABILITIES.map((item) => (
+              <StaggerItem key={item.id} className="h-full">
+                <div className="glass-panel h-full rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue/50">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="font-mono font-semibold text-brand-orange tabular-nums">
+                        {item.code}
+                      </span>
+                      <span aria-hidden="true" className="text-brand-slate/50">
+                        ·
+                      </span>
+                      <span className="font-mono font-medium text-brand-blue-hover tabular-nums">
+                        {item.spec}
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 font-display font-semibold text-xl text-brand-navy leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-brand-slate leading-relaxed">{item.detail}</p>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+
+          {/* Facility Schedule Direct Link */}
+          <div className="mt-8 pt-6 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs sm:text-sm text-brand-slate">
+              View all 9 installed machine stations, segregated material stores, and welding QA protocols.
+            </p>
+            <a
+              href="/facility"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/facility');
+              }}
+              className="glass-btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-sm font-semibold transition-all whitespace-nowrap shrink-0 active:scale-[0.99]"
+            >
+              <span>Explore Facility &amp; Machinery</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 3. EXECUTION PROCESS — PROMINENT SIX-STAGE INTERACTIVE PROJECT DELIVERY */}
+      {/* 4. EXECUTION PROCESS — PROMINENT SIX-STAGE INTERACTIVE PROJECT DELIVERY */}
       <section
         id="execution-process"
-        className="ambient-light-mesh py-20 lg:py-28 border-b border-brand-border scroll-mt-20"
+        className="bg-brand-white py-20 lg:py-28 scroll-mt-20"
       >
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -544,315 +570,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. CORE CAPABILITIES — COMPACT CATALOGUE ACROSS ALL 8 SERVICE AREAS */}
-      <section className="bg-brand-white py-20 lg:py-24 border-b border-brand-border">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5">
-                <span className="w-6 h-0.5 bg-brand-orange shrink-0" aria-hidden="true" />
-                <p className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                  Core Capabilities · Eight Service Areas
-                </p>
-              </div>
-              <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl tracking-tight text-brand-navy leading-[1.08] text-balance">
-                Engineering disciplines across the thermal and process plant lifecycle.
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-brand-slate leading-relaxed">
-                Select any service area below to inspect detailed technical specifications and
-                product catalogues.
-              </p>
-            </div>
-
-            <a
-              href="/capabilities"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/capabilities');
-              }}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue-hover hover:text-brand-orange-hover transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>All 8 Capabilities &amp; Brochures</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </Reveal>
-
-          <StaggerGrid className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HOME_CAPABILITY_CARDS.map((card, idx) => (
-              <StaggerItem key={card.id} className="h-full">
-                <a
-                  href={card.route}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(card.route);
-                  }}
-                  className="glass-panel group flex flex-col h-full rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/60"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-navy-deep">
-                    <img
-                      src={card.image}
-                      alt={card.imageAlt}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-300 ease-out"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent"
-                    />
-                  </div>
-                  <div className="p-5 flex flex-col flex-1 justify-between">
-                    <div>
-                      <p className="font-mono text-[11px] font-semibold text-brand-blue-hover tabular-nums">
-                        {String(idx + 1).padStart(2, '0')}
-                      </p>
-                      <h3 className="mt-1 font-display font-semibold text-base text-brand-navy leading-snug group-hover:text-brand-blue-hover transition-colors">
-                        {card.title}
-                      </h3>
-                      <p className="mt-2 text-xs sm:text-[13px] text-brand-slate leading-relaxed line-clamp-2">
-                        {card.description}
-                      </p>
-                    </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue-hover group-hover:text-brand-orange-hover transition-colors">
-                      <span>Explore Scope</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </a>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
-        </div>
-      </section>
-
-      {/* 5. MANUFACTURING INFRASTRUCTURE — TYPOGRAPHIC & SPECIFICATION PRESENTATION (ZERO IMAGES) */}
-      <section className="ambient-light-mesh py-20 lg:py-24 border-b border-brand-border">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-7">
-              <div className="flex items-center gap-2.5">
-                <span className="w-6 h-0.5 bg-brand-orange shrink-0" aria-hidden="true" />
-                <p className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                  Suryapet Works · Registered IBR Manufacturing
-                </p>
-              </div>
-              <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl lg:text-[44px] tracking-tight text-brand-navy leading-[1.08] text-balance">
-                Manufacturing Infrastructure
-              </h2>
-              <p className="mt-4 text-sm sm:text-base text-brand-slate leading-relaxed max-w-2xl">
-                An integrated 1-acre engineering and fabrication works at Suryapet, Telangana—uniting
-                enclosed pressure-part fabrication, forming and machining stations, TIG/MIG/SMAW
-                welding bays, and heavy outdoor yard staging.
-              </p>
-            </div>
-
-            {/* Verified Workshop & Outdoor Yard Footprint Highlights */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              <div className="glass-panel rounded-2xl p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-0.5">
-                <p className="font-mono text-2xl sm:text-[28px] font-semibold text-brand-navy tabular-nums">
-                  4,000 sq. ft.
-                </p>
-                <p className="mt-1.5 text-xs sm:text-sm font-medium text-brand-blue-hover">
-                  Covered Fabrication Workshop
-                </p>
-                <p className="mt-1 text-xs text-brand-slate leading-relaxed">
-                  Indoor bending, lathe machining, drilling &amp; welding bays.
-                </p>
-              </div>
-              <div className="glass-panel rounded-2xl p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-0.5">
-                <p className="font-mono text-2xl sm:text-[28px] font-semibold text-brand-navy tabular-nums">
-                  15,000 sq. ft.
-                </p>
-                <p className="mt-1.5 text-xs sm:text-sm font-medium text-brand-blue-hover">
-                  Outdoor Fabrication Yard
-                </p>
-                <p className="mt-1 text-xs text-brand-slate leading-relaxed">
-                  25 mm plate rolling pit, EOT gantry &amp; BOP structural staging.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* 4 Core In-House Capabilities (Text & Specifications Only) */}
-          <StaggerGrid className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5" stagger={0.05}>
-            {HOME_MANUFACTURING_CAPABILITIES.map((item) => (
-              <StaggerItem key={item.id} className="h-full">
-                <div className="glass-panel h-full rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-blue/50">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono font-semibold text-brand-orange tabular-nums">
-                        {item.code}
-                      </span>
-                      <span aria-hidden="true" className="text-brand-slate/50">
-                        ·
-                      </span>
-                      <span className="font-mono font-medium text-brand-blue-hover tabular-nums">
-                        {item.spec}
-                      </span>
-                    </div>
-                    <h3 className="mt-2.5 font-display font-semibold text-xl text-brand-navy leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm text-brand-slate leading-relaxed">{item.detail}</p>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
-
-          {/* Facility Schedule Direct Link */}
-          <div className="mt-8 pt-6 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-brand-slate">
-              View all 9 installed machine stations, segregated material stores, and welding QA protocols.
-            </p>
-            <a
-              href="/facility"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/facility');
-              }}
-              className="glass-btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white text-sm font-semibold transition-all whitespace-nowrap shrink-0 active:scale-[0.99]"
-            >
-              <span>Explore Facility &amp; Machinery</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. EXECUTIVE CONTACT & ENQUIRY CTA — COMPACT LIQUID GLASS SPLIT */}
-      <section id="home-contact" className="ambient-white-mesh py-20 lg:py-28 scroll-mt-20">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <Reveal className="lg:col-span-5 space-y-6">
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <span className="w-6 h-0.5 bg-brand-orange shrink-0" aria-hidden="true" />
-                  <p className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                    Executive Contact
-                  </p>
-                </div>
-                <h2 className="mt-4 font-display font-semibold text-3xl sm:text-4xl tracking-tight text-brand-navy leading-[1.08] text-balance">
-                  Direct access to our leadership and sales engineering desk.
-                </h2>
-                <p className="mt-4 text-sm sm:text-base text-brand-slate leading-relaxed">
-                  Reach our Director or Sales &amp; Marketing desk immediately for urgent shutdowns,
-                  IBR manufacturing schedules, or Balance of Plant proposals—or open our structured
-                  RFQ page to specify plant capacity, pressure, and timelines.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="/contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/contact');
-                  }}
-                  className="glass-btn-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white text-sm font-semibold transition-all whitespace-nowrap"
-                >
-                  <span>Open Technical RFQ Form</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-
-                <a
-                  href={quickWhatsAppHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-btn-secondary inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-brand-navy text-sm font-semibold transition-all whitespace-nowrap"
-                >
-                  <MessageSquare className="w-4 h-4 text-brand-blue-hover" />
-                  <span>WhatsApp Enquiry</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.06} className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Director & Sales Cards */}
-              {EBEC_COMPANY.team.map((person) => (
-                <div key={person.name} className="glass-panel rounded-2xl p-6 space-y-3">
-                  <div>
-                    <p className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                      {person.role}
-                    </p>
-                    <h3 className="mt-1 font-display font-semibold text-lg text-brand-navy">
-                      {person.name}
-                    </h3>
-                  </div>
-                  <div className="pt-2 border-t border-brand-border/70 space-y-1.5 font-mono text-sm tabular-nums">
-                    {person.phones.map((phone) => (
-                      <a
-                        key={`${person.name}-${phone.href}`}
-                        href={phone.href}
-                        className="flex items-center gap-2 text-brand-navy hover:text-brand-blue-hover transition-colors"
-                      >
-                        <Phone className="w-3.5 h-3.5 text-brand-orange shrink-0" />
-                        <span>{phone.display}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
-              {/* Official Corporate Emails Card */}
-              <div className="glass-panel rounded-2xl p-6 space-y-3">
-                <p className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                  Official Corporate Emails
-                </p>
-                <div className="space-y-2 text-sm">
-                  {EBEC_COMPANY.emails.map((email) => (
-                    <a
-                      key={email}
-                      href={`mailto:${email}`}
-                      className="flex items-center gap-2 font-medium text-brand-navy hover:text-brand-blue-hover transition-colors break-all"
-                    >
-                      <Mail className="w-4 h-4 text-brand-blue shrink-0" />
-                      <span>{email}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* Suryapet Plant Visit & Directions Card (Full address & GSTIN in Footer) */}
-              <div className="glass-panel rounded-2xl p-6 flex flex-col justify-between space-y-3">
-                <div>
-                  <p className="text-xs font-semibold text-brand-blue-hover tracking-wide">
-                    Manufacturing Works Visit
-                  </p>
-                  <p className="mt-1.5 text-xs sm:text-[13px] text-brand-slate leading-relaxed">
-                    Janagam X Road, Suryapet, Telangana — open for client inspections and vendor
-                    qualification audits.
-                  </p>
-                </div>
-                <div className="pt-2 border-t border-brand-border/70 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <a
-                    href={EBEC_COMPANY.workshopAddress.mapsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold text-brand-blue-hover hover:text-brand-orange-hover transition-colors"
-                  >
-                    <MapPin className="w-3.5 h-3.5" />
-                    <span>Google Maps</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href="/contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/contact');
-                    }}
-                    className="inline-flex items-center gap-1 font-medium text-brand-navy hover:text-brand-blue-hover transition-colors"
-                  >
-                    <span>All 3 Offices</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

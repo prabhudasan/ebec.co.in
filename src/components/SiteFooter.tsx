@@ -21,7 +21,7 @@ const FOOTER_CAPABILITIES: { route: RoutePath; label: string }[] = [
 ];
 
 const FOOTER_COMPANY_PAGES: { route: RoutePath; label: string; hash?: string }[] = [
-  { route: '/', hash: 'company-profile', label: 'Company Profile' },
+  { route: '/', label: 'Home' },
   { route: '/facility', label: 'Manufacturing Facility' },
   { route: '/process', label: 'Execution Process' },
   { route: '/credentials', label: 'IBR & ISO Credentials' },
